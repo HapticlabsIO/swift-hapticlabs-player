@@ -51,25 +51,33 @@ class AHAPSyncPlayer {
     // Start the engine in case it's idle.
     try self.engine.start()
 
-    // Play all patterns.
-    for ahapData in ahapDatas {
-      do {
-        try self.engine.playPattern(from: ahapData)
-      } catch {
-        // Failed to play the AHAP pattern.
+    // Play all patterns, on advanced players: on newer iPhones (seen on an iPhone 16 with
+    // iOS 26.5), the standard player (`playPattern(from:)`, `makePlayer`) stops applying a
+    // parameter curve to the events after it jumps (two points at the same time), as the curves
+    // of Hapticlabs Studio's exports do
+    let players: [CHHapticAdvancedPatternPlayer]
+    do {
+      // Create all players before starting any, so that they start as close together as possible
+      players = try ahapDatas.map {
+        try self.engine.makeAdvancedPlayer(with: try hapticPattern(of: $0))
+      }
+      for player in players {
+        try player.start(atTime: CHHapticTimeImmediate)
+      }
+    } catch {
+      // Failed to play the AHAP patterns.
 
-        // Stop
-        self.engine.stop()
+      // Stop
+      self.engine.stop()
 
-        // Try again
-        if !isRetry {
-          return try self.play(
-            ahapDatas: ahapDatas, onCompletion: onCompletion, onFailure: onFailure, isRetry: true,
-            totalDuration: totalDuration)
-        } else {
-          onFailure("Failed to play AHAPs: \(error)")
-          return
-        }
+      // Try again
+      if !isRetry {
+        return try self.play(
+          ahapDatas: ahapDatas, onCompletion: onCompletion, onFailure: onFailure, isRetry: true,
+          totalDuration: totalDuration)
+      } else {
+        onFailure("Failed to play AHAPs: \(error)")
+        return
       }
     }
 
@@ -89,7 +97,9 @@ class AHAPSyncPlayer {
     }
 
     // Use a weak reference to self to avoid retain cycles
-    self.engine.notifyWhenPlayersFinished(finishedHandler: { error in
+    self.engine.notifyWhenPlayersFinished(finishedHandler: { [players] error in
+      // Keeps the players until they finish
+      withExtendedLifetime(players) {}
       if let error = error {
       // Cancel the scheduled completion if failure occurs
       completionWorkItem?.cancel()
@@ -98,6 +108,16 @@ class AHAPSyncPlayer {
       return .leaveEngineRunning
     })
   }
+}
+
+/// - Returns: The pattern of an AHAP file's contents
+@available(macOS 10.15, *)
+func hapticPattern(of ahapData: Data) throws -> CHHapticPattern {
+  guard let ahap = try JSONSerialization.jsonObject(with: ahapData) as? [String: Any] else {
+    throw CocoaError(.coderReadCorrupt)
+  }
+  return try CHHapticPattern(
+    dictionary: Dictionary(uniqueKeysWithValues: ahap.map { (CHHapticPattern.Key(rawValue: $0.key), $0.value) }))
 }
 
 struct AHAP: Codable {

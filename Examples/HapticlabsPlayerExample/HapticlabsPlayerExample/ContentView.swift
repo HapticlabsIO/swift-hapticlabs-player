@@ -7,7 +7,6 @@
 import AVFoundation
 import HapticlabsPlayer
 import SwiftUI
-import SwiftUICore
 
 @available(iOS 13.0, *)
 struct ContentView: View {

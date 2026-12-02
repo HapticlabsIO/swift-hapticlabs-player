@@ -11,26 +11,38 @@ A Swift package for playing Apple AHAP haptics and synchronized audio on iOS.
 
 ## Installation
 
-HapticlabsPlayer can be integrated into your project using either Swift Package Manager or CocoaPods.
-
 ### Swift Package Manager
-Add this package to your Xcode project:
+In Xcode, choose **File > Add Package Dependencies…** and enter:
 
 ```
 https://github.com/HapticlabsIO/swift-hapticlabs-player.git
 ```
 
+Or add it to your `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/HapticlabsIO/swift-hapticlabs-player.git", from: "0.2.2")
+],
+targets: [
+    .target(
+        name: "YourTarget",
+        dependencies: [.product(name: "HapticlabsPlayer", package: "swift-hapticlabs-player")]
+    )
+]
+```
+
 ### CocoaPods
-Add the following to your Podfile:
+CocoaPods trunk has been read-only since December 2, 2026, so the last version on it is 0.2.2:
 
-```
-pod 'HapticlabsPlayer', '~> v0.2.2'
+```ruby
+pod 'HapticlabsPlayer', '~> 0.2.2'
 ```
 
-Then run:
+For later versions, point your Podfile at this repository:
 
-```
-pod install
+```ruby
+pod 'HapticlabsPlayer', :git => 'https://github.com/HapticlabsIO/swift-hapticlabs-player.git', :tag => 'v<version>'
 ```
 
 ## Usage

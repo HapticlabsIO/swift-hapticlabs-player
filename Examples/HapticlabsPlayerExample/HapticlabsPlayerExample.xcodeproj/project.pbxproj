@@ -127,7 +127,7 @@
 			mainGroup = 0660872A2F1925F3004569D1;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				066087552F1936F3004569D1 /* XCLocalSwiftPackageReference "../../../IOSPlayer" */,
+				066087552F1936F3004569D1 /* XCLocalSwiftPackageReference "../.." */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 066087342F1925F3004569D1 /* Products */;
@@ -372,9 +372,9 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		066087552F1936F3004569D1 /* XCLocalSwiftPackageReference "../../../IOSPlayer" */ = {
+		066087552F1936F3004569D1 /* XCLocalSwiftPackageReference "../.." */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = ../../../IOSPlayer;
+			relativePath = ../..;
 		};
 /* End XCLocalSwiftPackageReference section */
 

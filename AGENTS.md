@@ -26,6 +26,7 @@ In `Sources/HapticlabsPlayer/`:
 - Logging goes through `playerLogger` in `PlayerLogging.swift`, behind `#if canImport(os)`, so that the parser and format compile and test on Linux.
 - The React Native, Flutter and Unity packages copy `Sources/HapticlabsPlayer/` and the engine's `Sources/HapticsEngine/` into one module (see Releasing). So the sources import the engine under `#if canImport(HapticsEngine)`, and their file names and module-level declarations must differ from the engine's: `PlayerLogging.swift` and `playerLogger` rather than the engine's `Logging.swift` and `logger`, and helpers as private extensions (`Double.clamped(to:)`) rather than free functions, which clash with the engine's internal ones even when private. Swift forbids two files of one name in a module.
 - Patterns must play on Core Haptics' advanced pattern players, which the engine does: the curves of Studio's exports jump, and the standard player then stops applying them on newer iPhones (seen on an iPhone 16, iOS 26.5).
+- Assign `play`'s abort closure when it's not needed (`_ = play(…)`): Xcode 16's Swift rejects an unused function result despite `@discardableResult`, while newer Xcodes build it, so only CI catches it.
 - Don't name the test fixtures directory `Resources`: in the flat iOS test bundle it would be a top-level `Resources` directory, which codesign rejects, so the tests wouldn't run on a simulator.
 - The version lives in `HapticlabsPlayer.podspec` only; its `s.dependency 'HapticsEngine'` and the README's install snippets name the engine version.
 

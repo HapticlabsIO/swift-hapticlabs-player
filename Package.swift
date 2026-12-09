@@ -1,21 +1,29 @@
-// swift-tools-version: 6.1
-// The swift-tools-version declares the minimum version of Swift required to build this package.
+// swift-tools-version:5.9
 
 import PackageDescription
 
+/// The engine that plays what .ahap files decode to. `HAPTICS_ENGINE_DIR` builds against a checkout
+/// of swift-haptics-engine instead of the release, for engine changes not released yet
+let hapticsEngine: Package.Dependency = Context.environment["HAPTICS_ENGINE_DIR"].map { .package(name: "swift-haptics-engine", path: $0) }
+    ?? .package(url: "https://github.com/HapticlabsIO/swift-haptics-engine.git", from: "0.1.0")
+
 let package = Package(
     name: "HapticlabsPlayer",
-    platforms: [.iOS(.v15)],  // Declare iOS as the target platform
+    // macOS, so that the tests run with `swift test`
+    platforms: [.iOS(.v15), .macOS(.v12)],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library(
-            name: "HapticlabsPlayer",
-            targets: ["HapticlabsPlayer"])
+        .library(name: "HapticlabsPlayer", targets: ["HapticlabsPlayer"]),
     ],
+    dependencies: [hapticsEngine],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "HapticlabsPlayer", path: "Sources")
+            name: "HapticlabsPlayer",
+            dependencies: [.product(name: "HapticsEngine", package: "swift-haptics-engine")]
+        ),
+        .testTarget(
+            name: "HapticlabsPlayerTests",
+            dependencies: ["HapticlabsPlayer"],
+            resources: [.copy("Fixtures")]
+        ),
     ]
 )

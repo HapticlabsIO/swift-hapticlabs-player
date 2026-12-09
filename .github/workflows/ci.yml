@@ -29,7 +29,8 @@ jobs:
       # repository, at the version the podspec depends on
       - name: Check out the engine's podspec
         run: |
-          engine_version=$(sed -nE "s/^\s*s\.dependency\s+'HapticsEngine',\s*'~> ([^']+)'.*$/\1/p" HapticlabsPlayer.podspec)
+          # [[:space:]] rather than \s, which macOS's sed doesn't know
+          engine_version=$(sed -nE "s/^[[:space:]]*s\.dependency[[:space:]]+'HapticsEngine',[[:space:]]*'~> ([^']+)'.*$/\1/p" HapticlabsPlayer.podspec)
           if [ -z "$engine_version" ]; then
             echo "No HapticsEngine dependency found in HapticlabsPlayer.podspec" >&2
             exit 1

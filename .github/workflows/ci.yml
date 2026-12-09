@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, Test
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # On macOS, which runs all tests, including those that play
+      - name: Run the tests
+        run: swift test
+
+      - name: Build for iOS
+        run: xcodebuild build -scheme HapticlabsPlayer -destination 'generic/platform=iOS'
+
+      # The engine's pod isn't on CocoaPods trunk, so the lint takes its podspec from the engine's
+      # repository, at the version the podspec depends on
+      - name: Check out the engine's podspec
+        run: |
+          engine_version=$(sed -nE "s/^\s*s\.dependency\s+'HapticsEngine',\s*'~> ([^']+)'.*$/\1/p" HapticlabsPlayer.podspec)
+          if [ -z "$engine_version" ]; then
+            echo "No HapticsEngine dependency found in HapticlabsPlayer.podspec" >&2
+            exit 1
+          fi
+          git clone --depth 1 --branch "v${engine_version}" https://github.com/HapticlabsIO/swift-haptics-engine.git ../swift-haptics-engine
+
+      # Builds the pod, as CocoaPods users such as React Native apps get it
+      - name: Build the pod
+        run: pod lib lint HapticlabsPlayer.podspec --include-podspecs='../swift-haptics-engine/HapticsEngine.podspec' --allow-warnings

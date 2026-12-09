@@ -20,7 +20,7 @@ final class HapticlabsPlayerTests: XCTestCase {
     func testPlaysAnExportWithItsAudio() async throws {
         let completed = expectation(description: "Playback completes")
 
-        HapticlabsPlayer.shared.play(path: try resourcePath("Button.ahap")) { completed.fulfill() }
+        _ = HapticlabsPlayer.shared.play(path: try resourcePath("Button.ahap")) { completed.fulfill() }
 
         await fulfillment(of: [completed], timeout: 10)
     }
@@ -29,7 +29,7 @@ final class HapticlabsPlayerTests: XCTestCase {
         let completed = expectation(description: "Playback completes")
         let started = expectation(description: "Playback starts")
 
-        HapticlabsPlayer.shared.play(path: try resourcePath("studio-export/track.ahap"), seek: 1.5, onStart: { _ in started.fulfill() }) {
+        _ = HapticlabsPlayer.shared.play(path: try resourcePath("studio-export/track.ahap"), seek: 1.5, onStart: { _ in started.fulfill() }) {
             completed.fulfill()
         }
 

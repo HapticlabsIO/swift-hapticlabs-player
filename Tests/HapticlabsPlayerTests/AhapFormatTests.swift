@@ -58,7 +58,7 @@ final class AhapFormatTests: XCTestCase {
     func testAnExportWithAudioPlaysItFromTheStart() throws {
         let content = try decoded("Button.ahap").content
 
-        XCTAssertEqual(content.media, [MediaClip(link: "4bab56049a1248eeac8397f6c3f850e9short.wav", start: 0, duration: nil, volume: 1)])
+        XCTAssertEqual(content.media, [MediaClip(link: "Button.wav", start: 0, duration: nil, volume: 1)])
         XCTAssertEqual(content.patterns.count, 1)
     }
 

@@ -20,8 +20,8 @@
 		066087702F193DD9004569D1 /* Exceptions for "HapticlabsPlayerExample" folder in "HapticlabsPlayerExample" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				AHAP/4bab56049a1248eeac8397f6c3f850e9short.wav,
 				AHAP/Button.ahap,
+				AHAP/Button.wav,
 				AHAP/CatPurring.ahap,
 			);
 			target = 066087322F1925F3004569D1 /* HapticlabsPlayerExample */;

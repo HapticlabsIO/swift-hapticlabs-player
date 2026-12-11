@@ -40,7 +40,7 @@ final class HapticlabsPlayerTests: XCTestCase {
         let buttonMetadata = await metadata(of: try resourcePath("Button.ahap"))
         let metadata = try XCTUnwrap(buttonMetadata)
 
-        XCTAssertEqual(metadata.mediaPaths, [try resourcePath("4bab56049a1248eeac8397f6c3f850e9short.wav")])
+        XCTAssertEqual(metadata.mediaPaths, [try resourcePath("Button.wav")])
         XCTAssertTrue(metadata.referencesAudio)
         XCTAssertFalse(metadata.referencesVideo)
         // The audio lasts 0.69 s, a little longer than the haptics
